@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+data/
+server.out.log
+server.err.log
+.streamlit/secrets.toml
+connector_config.json
+connector_accounts.json

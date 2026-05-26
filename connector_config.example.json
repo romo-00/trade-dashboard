@@ -1,0 +1,6 @@
+{
+  "connector_id": "family-main",
+  "supabase_url": "https://YOUR_PROJECT_REF.supabase.co",
+  "supabase_service_role_key": "PASTE_SERVICE_ROLE_KEY_HERE",
+  "interval_seconds": 300
+}

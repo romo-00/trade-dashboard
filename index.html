@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MT5 Account Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark">M5</span>
+          <span>Account Monitor</span>
+        </div>
+        <div class="topbar-actions">
+          <span class="system-status" id="systemStatus">Starting...</span>
+          <button class="help-button" type="button">Help</button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <section class="summary-grid" aria-label="Account summary">
+          <article class="metric-panel">
+            <span class="metric-label">Accounts</span>
+            <strong id="metricAccounts">0</strong>
+            <span class="metric-subtext">connected</span>
+          </article>
+          <article class="metric-panel">
+            <span class="metric-label">Balance</span>
+            <strong id="metricBalance">$0.00</strong>
+            <span class="metric-subtext">combined</span>
+          </article>
+          <article class="metric-panel">
+            <span class="metric-label">Equity</span>
+            <strong id="metricEquity">$0.00</strong>
+            <span class="metric-subtext">combined</span>
+          </article>
+          <article class="metric-panel alert-panel">
+            <span class="metric-label">Risk</span>
+            <strong id="metricRisk">0</strong>
+            <span class="metric-subtext">open lots</span>
+          </article>
+        </section>
+
+        <section class="dashboard-panel">
+          <div class="panel-toolbar">
+            <div class="tabs" role="tablist" aria-label="Dashboard sections">
+              <button class="icon-button info-button" type="button" title="Information" aria-label="Information">i</button>
+              <button class="tab-button active" type="button" data-tab="accounts">Accounts</button>
+              <button class="tab-button" type="button" data-tab="trades">Trades</button>
+              <button class="tab-button" type="button" data-tab="analysis">Analysis</button>
+              <button class="tab-button" type="button" data-tab="history">History</button>
+            </div>
+
+            <div class="toolbar-actions">
+              <button class="primary-action" type="button" id="refreshAllButton">Refresh All</button>
+              <button class="primary-action" type="button" id="addAccountButton">+ Account</button>
+              <button class="blue-action" type="button" id="filterButton">Filter</button>
+              <div class="columns-menu">
+                <button class="blue-action" type="button" id="columnsButton" aria-expanded="false">Columns</button>
+                <div class="columns-popover" id="columnsPopover" hidden></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="table-controls">
+            <label class="page-size">
+              <select id="pageSize">
+                <option>10</option>
+                <option selected>25</option>
+                <option>50</option>
+                <option>100</option>
+              </select>
+              <span>records per page</span>
+            </label>
+            <label class="search-box">
+              <span>Search</span>
+              <input id="searchInput" type="search" autocomplete="off" placeholder="Search">
+            </label>
+          </div>
+
+          <div class="tab-content active" id="accountsView">
+            <div class="table-wrap">
+              <table class="data-table" id="accountsTable">
+                <thead>
+                  <tr id="accountsHeader"></tr>
+                </thead>
+                <tbody id="accountsBody"></tbody>
+              </table>
+            </div>
+            <div class="table-footer">
+              <span id="paginationSummary">Showing 0 to 0 of 0 entries</span>
+              <div class="pager" aria-label="Pagination">
+                <button type="button" id="previousPage" aria-label="Previous page">&lt;</button>
+                <span id="currentPage">1</span>
+                <button type="button" id="nextPage" aria-label="Next page">&gt;</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-content placeholder-view" id="tradesView">
+            <h2>Open Trades</h2>
+            <div id="tradesList"></div>
+          </div>
+
+          <div class="tab-content placeholder-view" id="analysisView">
+            <h2>Analysis</h2>
+            <div class="analysis-grid" id="analysisCards"></div>
+          </div>
+
+          <div class="tab-content placeholder-view" id="historyView">
+            <h2>History</h2>
+            <div id="historyList"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <dialog class="account-dialog" id="accountDialog">
+      <form method="dialog" id="accountForm">
+        <div class="dialog-header">
+          <h2>Connect MT5 Account</h2>
+          <button class="icon-button" value="cancel" aria-label="Close" type="submit">x</button>
+        </div>
+        <div class="form-grid">
+          <label>
+            <span>Account name</span>
+            <input name="name" required placeholder="DM Pepper 1">
+          </label>
+          <label>
+            <span>Login</span>
+            <input name="login" required inputmode="numeric" placeholder="1473668">
+          </label>
+          <label>
+            <span>Server</span>
+            <input name="server" required placeholder="Broker-Live">
+          </label>
+          <label>
+            <span>Platform</span>
+            <select name="app">
+              <option>MT5</option>
+            </select>
+          </label>
+          <label class="full-width">
+            <span>Terminal path</span>
+            <input name="terminalPath" placeholder="Optional: C:\Program Files\MetaTrader 5\terminal64.exe">
+          </label>
+          <label class="full-width">
+            <span>Investor password</span>
+            <input name="password" type="password" required placeholder="Read-only password">
+          </label>
+        </div>
+        <div class="dialog-actions">
+          <button class="ghost-action" value="cancel" type="submit">Cancel</button>
+          <button class="primary-action" value="default" type="submit">Save Account</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,9 @@
+[
+  {
+    "name": "Dad Account 1",
+    "login": "12345678",
+    "server": "Broker-Live",
+    "investor_password": "READ_ONLY_PASSWORD",
+    "terminal_path": ""
+  }
+]
